@@ -1,25 +1,23 @@
 #pragma once
 
 #include "evtx_log.h"
+#include <optional>
+#include <memory>
 
-namespace evtx {
-
-using namespace sfc;
+namespace cirs::evtx {
 
 class EvtxFile {
   class Inn;
-  Box<Inn> _inn = {};
+  std::unique_ptr<Inn> _inn = {};
 
  public:
-  explicit EvtxFile();
+  explicit EvtxFile(std::string_view path);
   ~EvtxFile() noexcept;
 
   EvtxFile(EvtxFile&&) noexcept;
   EvtxFile& operator=(EvtxFile&&) noexcept;
 
-  static auto open(Str path) -> EvtxFile;
-
-  auto next() -> Option<EvtxLog>;
+  auto next() -> std::optional<EvtxLog>;
 };
 
 }  // namespace evtx

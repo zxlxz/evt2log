@@ -1,11 +1,9 @@
 #pragma once
 
-#include <sfc/alloc.h>
-#include <sfc/time.h>
+#include <string>
+#include <string_view>
 
-namespace evtx {
-
-using namespace sfc;
+namespace cirs::evtx {
 
 enum class Level {
   Always = 0,
@@ -16,13 +14,15 @@ enum class Level {
   Verbose = 5,
 };
 
-auto to_str(Level level) -> Str;
-
 struct EvtxLog {
-  String app = {};
+  std::string app = {};
   Level level = Level::Verbose;
-  time::SysTime time = {};
-  String message = {};
+  uint64_t time = {};
+  std::string message = {};
+
+ public:
+  void format_plain(std::string& buf) const;
+  void format_json(std::string& buf) const;
 };
 
-}  // namespace evtx
+}  // namespace cirs::evtx
